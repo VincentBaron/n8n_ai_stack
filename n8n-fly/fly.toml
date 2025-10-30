@@ -1,0 +1,33 @@
+# fly.toml app configuration file generated for n8n-standalone-change-me on 2025-10-30T19:07:20+01:00
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
+
+app = 'n8n-standalone-change-me'
+primary_region = 'cdg'
+
+[build]
+  dockerfile = './Dockerfile'
+
+[env]
+  N8N_DIAGNOSTICS_ENABLED = 'false'
+  N8N_HOST = '0.0.0.0'
+  N8N_PERSONALIZATION_ENABLED = 'false'
+  N8N_PORT = '5678'
+
+[[mounts]]
+  source = 'n8n_data'
+  destination = '/home/node/.n8n'
+
+[http_service]
+  internal_port = 5678
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ['app']
+
+[[vm]]
+  memory = '1gb'
+  cpu_kind = 'shared'
+  cpus = 1
